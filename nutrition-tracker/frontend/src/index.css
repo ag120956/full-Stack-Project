@@ -1,0 +1,642 @@
+/* ---------------------------------------------------------
+   Design tokens
+   Subject: a personal food journal — warm, botanical, calm.
+   Palette:  #FAF7F0 cream (bg), #24322A deep pine (text/dark),
+             #4F7A5B sage (primary), #9FC2A8 soft sage (secondary),
+             #E0704A ember (accent — used sparingly, over-goal only),
+             #D8D0BE parchment (borders/muted)
+   Type: Fraunces (display, food-journal serif) + Inter (body/UI)
+         + JetBrains Mono (numbers, macros — a nutrition-label feel)
+   Signature: the "plate" — a ring cluster that reads like a
+   place setting, used for the daily macro summary.
+---------------------------------------------------------- */
+
+:root {
+  --cream: #faf7f0;
+  --pine: #24322a;
+  --pine-soft: #4a5c50;
+  --sage: #4f7a5b;
+  --sage-light: #9fc2a8;
+  --sage-pale: #e4ede6;
+  --ember: #e0704a;
+  --parchment: #d8d0be;
+  --parchment-light: #efeadf;
+  --white: #fffdf9;
+
+  --font-display: 'Fraunces', serif;
+  --font-body: 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+
+  --shadow-soft: 0 1px 2px rgba(36, 50, 42, 0.04), 0 8px 24px rgba(36, 50, 42, 0.06);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--cream);
+  color: var(--pine);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+button,
+input,
+select {
+  font-family: inherit;
+}
+
+a {
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--sage);
+  outline-offset: 2px;
+}
+
+/* ---------- Auth pages ---------- */
+
+.auth-shell {
+  min-height: 100%;
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+}
+
+@media (max-width: 860px) {
+  .auth-shell {
+    grid-template-columns: 1fr;
+  }
+  .auth-showcase {
+    display: none;
+  }
+}
+
+.auth-showcase {
+  background: linear-gradient(160deg, var(--pine) 0%, #1a2620 100%);
+  color: var(--cream);
+  padding: 56px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.auth-showcase .brand {
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 600;
+}
+
+.auth-showcase .pitch h1 {
+  font-family: var(--font-display);
+  font-size: clamp(32px, 4vw, 48px);
+  font-weight: 500;
+  line-height: 1.15;
+  margin: 0 0 16px;
+}
+
+.auth-showcase .pitch p {
+  color: var(--sage-light);
+  font-size: 16px;
+  line-height: 1.6;
+  max-width: 40ch;
+}
+
+.auth-showcase .footnote {
+  font-size: 13px;
+  color: var(--parchment);
+  opacity: 0.6;
+}
+
+.auth-panel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 400px;
+}
+
+.auth-card h2 {
+  font-family: var(--font-display);
+  font-size: 30px;
+  font-weight: 600;
+  margin: 0 0 6px;
+}
+
+.auth-card .subtitle {
+  color: var(--pine-soft);
+  font-size: 14.5px;
+  margin: 0 0 28px;
+}
+
+.field {
+  margin-bottom: 16px;
+}
+
+.field label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: var(--pine-soft);
+}
+
+.field input {
+  width: 100%;
+  padding: 11px 13px;
+  border: 1px solid var(--parchment);
+  border-radius: var(--radius-sm);
+  background: var(--white);
+  font-size: 15px;
+  color: var(--pine);
+  transition: border-color 0.15s ease;
+}
+
+.field input:focus {
+  border-color: var(--sage);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  padding: 12px 16px;
+  border-radius: var(--radius-sm);
+  border: none;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.08s ease, opacity 0.15s ease;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn-primary {
+  background: var(--sage);
+  color: var(--white);
+}
+
+.btn-primary:hover {
+  opacity: 0.92;
+}
+
+.btn-primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 22px 0;
+  color: var(--pine-soft);
+  font-size: 12.5px;
+}
+
+.divider::before,
+.divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--parchment);
+}
+
+.google-btn-wrap {
+  display: flex;
+  justify-content: center;
+}
+
+.form-error {
+  background: #fbeae3;
+  color: #a1441f;
+  border: 1px solid #f0c4b0;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  font-size: 13.5px;
+  margin-bottom: 16px;
+}
+
+.switch-line {
+  margin-top: 22px;
+  font-size: 14px;
+  color: var(--pine-soft);
+  text-align: center;
+}
+
+.switch-line button {
+  background: none;
+  border: none;
+  color: var(--sage);
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0;
+  font-size: 14px;
+}
+
+/* ---------- App shell ---------- */
+
+.app-shell {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 32px;
+  border-bottom: 1px solid var(--parchment);
+  background: var(--white);
+}
+
+.topbar .brand {
+  font-family: var(--font-display);
+  font-size: 21px;
+  font-weight: 600;
+  color: var(--pine);
+}
+
+.topbar .user-chip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+}
+
+.avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--sage-pale);
+  color: var(--sage);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 13px;
+  overflow: hidden;
+}
+
+.avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.link-btn {
+  background: none;
+  border: none;
+  color: var(--pine-soft);
+  font-size: 13.5px;
+  cursor: pointer;
+  text-decoration: underline;
+  padding: 0;
+}
+
+.dashboard {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 32px;
+  width: 100%;
+}
+
+.dash-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 28px;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.dash-header h1 {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 500;
+  margin: 0 0 4px;
+}
+
+.dash-header .date-nav {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.date-nav button {
+  background: var(--white);
+  border: 1px solid var(--parchment);
+  border-radius: var(--radius-sm);
+  width: 32px;
+  height: 32px;
+  cursor: pointer;
+  font-size: 16px;
+  color: var(--pine-soft);
+}
+
+.date-nav .date-label {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  color: var(--pine-soft);
+  min-width: 130px;
+  text-align: center;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+@media (max-width: 800px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.card {
+  background: var(--white);
+  border: 1px solid var(--parchment-light);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-soft);
+  padding: 24px;
+}
+
+.card h2 {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 600;
+  margin: 0 0 18px;
+}
+
+/* ---------- Signature: the plate ---------- */
+
+.plate {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 8px;
+}
+
+.plate-center {
+  font-family: var(--font-mono);
+}
+
+.plate-center .kcal {
+  font-size: 30px;
+  font-weight: 600;
+  fill: var(--pine);
+}
+
+.plate-center .kcal-label {
+  font-size: 10px;
+  fill: var(--pine-soft);
+  letter-spacing: 0.06em;
+}
+
+.macro-legend {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.macro-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13.5px;
+}
+
+.macro-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.macro-row .name {
+  flex: 1;
+  color: var(--pine-soft);
+}
+
+.macro-row .value {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 12.5px;
+}
+
+.macro-row .value.over {
+  color: var(--ember);
+}
+
+/* ---------- Food log form ---------- */
+
+.log-form {
+  display: grid;
+  grid-template-columns: 1.4fr 0.9fr 0.7fr 0.7fr 0.7fr 0.7fr auto;
+  gap: 10px;
+  align-items: end;
+  margin-bottom: 20px;
+}
+
+@media (max-width: 700px) {
+  .log-form {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.log-form .field {
+  margin-bottom: 0;
+}
+
+.log-form select {
+  width: 100%;
+  padding: 11px 10px;
+  border: 1px solid var(--parchment);
+  border-radius: var(--radius-sm);
+  background: var(--white);
+  font-size: 14px;
+}
+
+.log-form input {
+  padding: 11px 10px;
+  border: 1px solid var(--parchment);
+  border-radius: var(--radius-sm);
+  background: var(--white);
+  font-size: 14px;
+  width: 100%;
+}
+
+.log-form .btn-add {
+  background: var(--sage);
+  color: var(--white);
+  border: none;
+  border-radius: var(--radius-sm);
+  padding: 11px 16px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+/* ---------- Food log list ---------- */
+
+.meal-group {
+  margin-bottom: 20px;
+}
+
+.meal-group:last-child {
+  margin-bottom: 0;
+}
+
+.meal-title {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--sage);
+  margin: 0 0 10px;
+}
+
+.entry-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--parchment-light);
+}
+
+.entry-row:last-child {
+  border-bottom: none;
+}
+
+.entry-row .food-name {
+  font-weight: 500;
+  font-size: 14.5px;
+}
+
+.entry-row .macros {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--pine-soft);
+}
+
+.entry-row .kcal-badge {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 13px;
+  min-width: 64px;
+  text-align: right;
+}
+
+.entry-row .remove-btn {
+  background: none;
+  border: none;
+  color: var(--pine-soft);
+  cursor: pointer;
+  font-size: 16px;
+  padding: 4px 8px;
+  opacity: 0.5;
+}
+
+.entry-row .remove-btn:hover {
+  opacity: 1;
+  color: var(--ember);
+}
+
+.entry-row .entry-main {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 32px 12px;
+  color: var(--pine-soft);
+}
+
+.empty-state .icon {
+  font-size: 28px;
+  margin-bottom: 8px;
+  display: block;
+}
+
+/* ---------- Goals modal ---------- */
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(36, 50, 42, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 50;
+  padding: 20px;
+}
+
+.modal-card {
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  width: 100%;
+  max-width: 420px;
+  box-shadow: var(--shadow-soft);
+}
+
+.modal-card h2 {
+  font-family: var(--font-display);
+  font-size: 20px;
+  margin: 0 0 18px;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.btn-secondary {
+  background: var(--sage-pale);
+  color: var(--sage);
+}
+
+.text-link {
+  background: none;
+  border: none;
+  color: var(--sage);
+  font-weight: 600;
+  font-size: 13.5px;
+  cursor: pointer;
+}
+
+.loading-screen {
+  min-height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--pine-soft);
+  font-family: var(--font-mono);
+  font-size: 14px;
+}
